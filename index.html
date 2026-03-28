@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aliança Investimentos | Simulador Oficial</title>
+    <style>
+        :root {
+            --ouro: #d4af37;
+            --azul-escuro: #0a192f;
+            --card: #112240;
+            --texto: #e6f1ff;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--azul-escuro);
+            color: var(--texto);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--card);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 400px;
+            border-top: 5px solid var(--ouro);
+        }
+
+        h2 { text-align: center; color: var(--ouro); margin-bottom: 5px; }
+        p.tagline { text-align: center; font-size: 13px; color: #8892b0; margin-bottom: 25px; }
+
+        .campo { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-size: 14px; }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #233554;
+            background-color: var(--azul-escuro);
+            color: white;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--ouro);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover { background-color: #f1c40f; transform: scale(1.02); }
+
+        #resultado {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #233554;
+            display: none;
+        }
+
+        .valor-destaque { color: #64ffda; font-size: 22px; font-weight: bold; display: block; margin-top: 5px; }
+        .info-pequena { font-size: 11px; color: #495670; text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Aliança Investimentos</h2>
+    <p class="tagline">Soluções em Créditos e Financiamentos</p>
+
+    <div class="campo">
+        <label>Valor do Plano (R$)</label>
+        <input type="number" id="valorBem" placeholder="Ex: 100000">
+    </div>
+
+    <div class="campo">
+        <label>Prazo de Pagamento</label>
+        <select id="meses">
+            <option value="36">36 meses</option>
+            <option value="48">48 meses</option>
+            <option value="60">60 meses</option>
+            <option value="72">72 meses</option>
+            <option value="84">84 meses</option>
+            <option value="100">100 meses</option>
+            <option value="120">120 meses</option>
+        </select>
+    </div>
+
+    <button onclick="simular()">GERAR SIMULAÇÃO</button>
+
+    <div id="resultado">
+        <p>Crédito Total com Taxas:<br>
+        <span id="totalComTaxa" class="valor-destaque"></span></p>
+        
+        <p>Parcela Mensal (1,5%):<br>
+        <span id="valorMes" class="valor-destaque"></span></p>
+        
+        <p class="info-pequena">*Simulação aproximada para Goiânia e região.</p>
+    </div>
+</div>
+
+<script>
+    function simular() {
+        const valorBase = parseFloat(document.getElementById('valorBem').value);
+        const tempo = parseInt(document.getElementById('meses').value);
+        
+        if (!valorBase || valorBase <= 0) {
+            alert("Por favor, insira um valor válido.");
+            return;
+        }
+
+        // Regra: 40% de acréscimo
+        const valorFinal = valorBase * 1.40;
+        
+        // Regra: (Valor Final / Meses) + (Valor Final * 1.5%)
+        const parcela = (valorFinal / tempo) + (valorFinal * 0.015);
+
+        document.getElementById('totalComTaxa').innerText = valorFinal.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
+        document.getElementById('valorMes').innerText = parcela.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
+        
+        document.getElementById('resultado').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
